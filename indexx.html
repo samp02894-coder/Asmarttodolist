@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart To-Do & Meeting Scheduler</title>
+    <link rel="stylesheet" href="stylee.css">
+</head>
+<body>
+    <div class="container">
+
+        <h1>Smart To-Do List & Scheduler</h1>
+        
+        <section class="todo-section">
+            <h2>To-Do List</h2>
+            <form id="todo-form">
+                <input type="text" id="todo-input" placeholder="Enter new task..." required>
+                <input type="datetime-local" id="reminder-input" required>
+                <button type="submit">Add Task</button>
+            </form>
+            <ul id="todo-list"></ul>
+        </section>
+
+        <section class="schedule-section">
+            <h2>Schedule Meeting</h2>
+            <div id="user-schedules"></div>
+            <form id="schedule-form">
+                <input type="text" id="user-name" placeholder="Your Name" required>
+                <input type="text" id="user-availability" placeholder="Availability (e.g. 09:00-11:00,14:00-17:00)" required>
+                <button type="submit">Add My Schedule</button>
+            </form>
+            <button id="find-slot-btn">Find Optimal Meeting Time</button>
+            <div id="meeting-result"></div>
+            <p class="hint">Share this page link to allow others to join and add their schedules!</p>
+        </section>
+
+    </div>
+    <script src="scriptt.js"></script>
+</body>
+</html>

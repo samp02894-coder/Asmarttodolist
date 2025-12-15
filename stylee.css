@@ -1,0 +1,261 @@
+/* File: style.css */
+
+/* Universe Backdrop Styles */
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #000428, #004e92);
+    margin: 0;
+    padding: 0;
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Stars background */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    z-index: -3;
+    animation: twinkle 4s infinite alternate;
+}
+
+/* Nebula effect */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+    z-index: -2;
+    animation: nebula 20s infinite alternate ease-in-out;
+}
+
+/* Animated shooting stars */
+.shooting-star {
+    position: fixed;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0;
+}
+
+/* Floating planets */
+.planet {
+    position: fixed;
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.1;
+    filter: blur(1px);
+}
+
+.planet-1 {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at 30% 30%, #ff6b6b, #c44569);
+    top: 15%;
+    right: 10%;
+    animation: float 25s infinite linear;
+}
+
+.planet-2 {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at 40% 40%, #4ecdc4, #44a08d);
+    bottom: 20%;
+    left: 10%;
+    animation: float 20s infinite linear reverse;
+}
+
+.planet-3 {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle at 50% 50%, #ffe66d, #ff9e00);
+    top: 60%;
+    right: 20%;
+    animation: float 15s infinite linear;
+}
+
+.container {
+    max-width: 700px;
+    margin: 40px auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(255, 255, 255, 0.1),
+                0 0 60px rgba(120, 119, 198, 0.1),
+                inset 0 0 20px rgba(255, 255, 255, 0.05);
+    padding: 32px;
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 32px;
+    color: #2c4966;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+section {
+    margin-bottom: 40px;
+}
+
+.todo-section form,
+.schedule-section form {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+#todo-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+#todo-list li {
+    background: rgba(231, 243, 255, 0.9);
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#todo-list li.completed {
+    text-decoration: line-through;
+    background: rgba(194, 224, 198, 0.9);
+    color: #7a7a7a;
+}
+
+.todo-actions button {
+    margin-left: 6px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+input[type="text"], input[type="datetime-local"] {
+    padding: 6px;
+    border-radius: 3px;
+    border: 1px solid #cccccc;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+button {
+    background: #338af7;
+    color: #fff;
+    padding: 7px 18px;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px rgba(51, 138, 247, 0.3);
+}
+
+button:hover:not(:disabled) {
+    background: #1a73e8;
+    transform: translateY(-1px);
+    box-shadow: 0 0 15px rgba(51, 138, 247, 0.5);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    background: #b7d5f7;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+#user-schedules {
+    margin-bottom: 16px;
+}
+
+.user-schedule {
+    background: rgba(243, 251, 239, 0.9);
+    padding: 7px 13px;
+    margin-bottom: 6px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.hint {
+    font-size: 0.95em;
+    color: #6b6e74;
+    margin-top: 15px;
+}
+
+/* Animations */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+@keyframes nebula {
+    0% { 
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.8;
+    }
+    50% { 
+        transform: translate(50px, 30px) rotate(180deg);
+        opacity: 1;
+    }
+    100% { 
+        transform: translate(-30px, -20px) rotate(360deg);
+        opacity: 0.8;
+    }
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(20px, 20px) rotate(90deg);
+    }
+    50% {
+        transform: translate(0, 40px) rotate(180deg);
+    }
+    75% {
+        transform: translate(-20px, 20px) rotate(270deg);
+    }
+    100% {
+        transform: translate(0, 0) rotate(360deg);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        margin: 20px;
+        padding: 20px;
+    }
+    
+    .planet {
+        display: none;
+    }
+}
